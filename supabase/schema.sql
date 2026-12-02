@@ -123,6 +123,15 @@ language sql stable security definer set search_path = public as $$
   );
 $$;
 
+-- ---------- Permisos de las tablas ----------
+-- Los proyectos nuevos de Supabase ya no dan acceso automático a las tablas.
+-- La seguridad real la ponen las políticas RLS de abajo.
+grant usage on schema public to anon, authenticated, service_role;
+grant all on all tables in schema public to service_role;
+grant select on all tables in schema public to anon, authenticated;
+grant insert, update, delete on public.courses, public.lessons, public.progress, public.prompts, public.sites to authenticated;
+grant insert on public.ai_usage to authenticated;
+
 -- ---------- Seguridad por filas (RLS) ----------
 alter table public.profiles enable row level security;
 alter table public.purchases enable row level security;
